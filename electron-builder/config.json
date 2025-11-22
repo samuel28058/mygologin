@@ -1,0 +1,27 @@
+{
+  "appId": "com.mygologin.app",
+  "productName": "MyGoLogin",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "frontend/dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "mac": {
+    "category": "public.app-category.productivity",
+    "target": ["dmg", "zip"]
+  },
+  "win": {
+    "target": ["nsis", "portable"]
+  },
+  "linux": {
+    "target": ["AppImage", "deb"]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  }
+}
+

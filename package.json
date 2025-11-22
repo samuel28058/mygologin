@@ -1,0 +1,35 @@
+{
+  "name": "mygologin",
+  "version": "1.0.0",
+  "description": "Aplicación híbrida para gestión centralizada de múltiples perfiles de navegador",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "dev:backend": "cd backend && nodemon server.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:electron": "wait-on http://localhost:5173 && electron electron/main.js",
+    "build": "npm run build:web && npm run build:electron",
+    "build:web": "cd frontend && npm run build",
+    "build:electron": "electron-builder",
+    "start": "cd backend && node server.js",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "cd tests/unit && npm test",
+    "test:e2e": "cd tests/e2e && npm test"
+  },
+  "keywords": [
+    "browser-profiles",
+    "electron",
+    "react",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "nodemon": "^3.0.1",
+    "wait-on": "^7.2.0"
+  }
+}
+
